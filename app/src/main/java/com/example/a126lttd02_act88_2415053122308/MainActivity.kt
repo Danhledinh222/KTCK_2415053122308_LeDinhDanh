@@ -14,6 +14,7 @@ class MainActivity : AppCompatActivity() {
     private val danhSach = mutableListOf<VatTu>()
     private lateinit var adapter: VatTuAdapter
     private var maDangChon: String? = null
+    private var soThuTu = 1
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
@@ -23,6 +24,9 @@ class MainActivity : AppCompatActivity() {
         adapter = VatTuAdapter(danhSach, ::chonVatTu)
         binding.rvVatTu.layoutManager = LinearLayoutManager(this)
         binding.rvVatTu.adapter = adapter
+        binding.btnThem.setOnClickListener {
+            themVatTu_2308()
+        }
     }
 
     private fun chonVatTu(ma: String){
@@ -34,5 +38,26 @@ class MainActivity : AppCompatActivity() {
             .setMessage(vatTU.chiTiet())
             .setPositiveButton("Đóng",null)
             .show()
+    }
+
+    private fun themVatTu_2308(){
+        val oTen = binding.edtTenVatTu
+        val oTon = binding.edtTenTonDau
+        val ten = oTen.text.toString().chuanHoaTen_2308()
+        val ton = oTon.text.toString().trim().toIntOrNull()?: return
+
+        val vatTu = VatTu(
+            QuyTacVatTu_2308.taoMaVatTu_2308(soThuTu),
+            ten,
+            ton,
+            ten.vietTatTen_2308(),
+            QuyTacVatTu_2308.phanLoai_2308(ton)
+        )
+
+        danhSach.add(vatTu)
+        soThuTu++
+        adapter.notifyItemInserted(danhSach.lastIndex)
+        oTen.text.clear()
+        oTon.text.clear()
     }
 }
