@@ -6,12 +6,9 @@ class VatTu (
     val tonDau_2308: Int,
     val tenVietTat_2308: String,
     val nhomTon_2308: String,
-    val daCachLy_2308:Int=0,
-    val soDot_2308:Int=0,
-    val ghiChu_2308:String=""
 
 ){
     fun chiTiet(): String =
         "$maVatTu_2308 . $tenVatTu_2308 . tồn đầu $tonDau_2308\n" +
-                "Viết tắt: $tenVietTat_2308 . Nhóm: $nhomTon_2308"
+                "Viết tắt: $tenVietTat_2308 . Nhóm: $nhomTon_2308 . đã cách ly $daCachLy_2308 . $soDot_2308 Đợt . $ghiChu_2308"
 }
