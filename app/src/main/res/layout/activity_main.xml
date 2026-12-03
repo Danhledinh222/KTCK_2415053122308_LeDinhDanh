@@ -32,12 +32,39 @@
         android:hint="Tồn đầu (1-9)"
         android:inputType="text">
     </EditText>
+    <EditText
+        android:id="@+id/edtSoXuLy"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint=" Số xử lí"
+        android:inputType="numberDecimal">
+    </EditText>
+    <EditText
+        android:id="@+id/edtGhiChu"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint=" ghi chú "
+        android:inputType="text">
+    </EditText>
     <Button
         android:id="@+id/btnThem"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Thêm">
     </Button>
+    <Button
+        android:id="@+id/btnXuLi"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Xử lí">
+    </Button>
+    <TextView
+        android:id="@+id/txtTong"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="tổng vật tư:"
+        >
+    </TextView>
     <TextView
         android:id="@+id/txtDangChon"
         android:layout_marginBottom="5dp"

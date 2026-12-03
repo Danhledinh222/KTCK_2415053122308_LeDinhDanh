@@ -27,6 +27,9 @@ class MainActivity : AppCompatActivity() {
         binding.btnThem.setOnClickListener {
             themVatTu_2308()
         }
+        binding.btnXuLi.setOnClickListener {
+            xuLyKho_2308()
+        }
     }
 
     private fun chonVatTu(ma: String){
@@ -69,5 +72,20 @@ class MainActivity : AppCompatActivity() {
         adapter.notifyItemInserted(danhSach.lastIndex)
         oTen.text.clear()
         oTon.text.clear()
+    }
+
+    private fun xuLyKho_2308() {
+        val soXuLi = binding.edtSoXuLy.text.toString().trim().toInt()
+        val ghiChu = binding.edtGhiChu.text.toString().trim()
+        if(soXuLi < 0) {
+            binding.edtSoXuLy.error = "Vui lòng nhập số dương"
+            return
+        }
+        if(ghiChu.length !in 3..40)
+        {
+            binding.edtGhiChu.error = "vui lòng nhập từ 3 đến 40 kí tự"
+            return
+        }
+
     }
 }
