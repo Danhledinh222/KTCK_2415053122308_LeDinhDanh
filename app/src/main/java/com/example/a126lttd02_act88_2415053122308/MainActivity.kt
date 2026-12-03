@@ -44,7 +44,17 @@ class MainActivity : AppCompatActivity() {
         val oTen = binding.edtTenVatTu
         val oTon = binding.edtTenTonDau
         val ten = oTen.text.toString().chuanHoaTen_2308()
-        val ton = oTon.text.toString().trim().toIntOrNull()?: return
+        val ton = oTon.text.toString().trim().toIntOrNull()?. takeIf { it in 1..9 }
+        val saiTen = ten.length !in 2..40
+        oTen.error = if(saiTen) "tên phải dài từ 2-40 kí tu" else null
+        oTon.error = if(ton == null) "nhập số nguyên từ 1-9" else null
+
+        if(saiTen || ton == null)
+        {
+            (if(saiTen) oTen else oTon).requestFocus()
+            return
+        }
+
 
         val vatTu = VatTu(
             QuyTacVatTu_2308.taoMaVatTu_2308(soThuTu),
